@@ -1,12 +1,13 @@
 # WSSFakeSerialDevice
 
-These firmware projects emulate a WSS device so you can check serial or Bluetooth Low Energy (BLE) communication without a WSS. Each folder is a separate PlatformIO project with its own `platformio.ini`.
+These projects emulate a WSS device so you can check serial or Bluetooth Low Energy (BLE) communication without a WSS. The microcontroller folders are separate PlatformIO projects. The Python simulator runs directly on a computer with a compatible Bluetooth adapter.
 
 | Folder | What it contains | Test status |
 | --- | --- | --- |
 | [UnoFakeWSSSerialDevice](UnoFakeWSSSerialDevice/) | Arduino Uno firmware that receives WSS commands over USB serial, sends simulated replies, and drives the built-in LED. Includes a [Python serial test script](UnoFakeWSSSerialDevice/test/test_wss_serial.py). | Tested on Arduino Uno. |
 | [ESP8266FakeWSSSerialDevice](ESP8266FakeWSSSerialDevice/) | Serial simulator firmware for the Adafruit HUZZAH ESP8266. | Hardware untested. |
 | [Huzzah32FakeWSSBleDevice](Huzzah32FakeWSSBleDevice/README.md) | BLE simulator firmware for the Adafruit HUZZAH32 ESP32 Feather. Advertises as `WSS` with the Nordic UART Service, mirrors the Uno's replies, and uses the red LED for simulated stimulation. | **Hardware untested.** Firmware builds and host-side checks passed. Flashing, live BLE discovery and communication, and the on-board LED still need verification. |
+| [PythonFakeWSSBleDevice](PythonFakeWSSBleDevice/README.md) | Python BLE simulator that hosts the same Nordic UART Service and prints simulated stimulation changes in the terminal. | Protocol tests and Linux advertising passed. A live command exchange and macOS and Windows hardware checks are pending. |
 
 ## Build, upload, and verify the Arduino Uno
 
