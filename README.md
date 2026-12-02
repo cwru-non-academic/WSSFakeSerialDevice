@@ -1,19 +1,15 @@
 # WSSFakeSerialDevice
 
-## Simulators
+These firmware projects emulate a WSS device so you can check serial or Bluetooth Low Energy (BLE) communication without a WSS. Each folder is a separate PlatformIO project with its own `platformio.ini`.
 
-- [Arduino Uno serial simulator](UnoFakeWSSSerialDevice/)
-- [ESP8266 serial simulator](ESP8266FakeWSSSerialDevice/)
-- [HUZZAH32 ESP32 BLE simulator](Huzzah32FakeWSSBleDevice/README.md)
+| Folder | What it contains | Test status |
+| --- | --- | --- |
+| [UnoFakeWSSSerialDevice](UnoFakeWSSSerialDevice/) | Arduino Uno firmware that receives WSS commands over USB serial, sends simulated replies, and drives the built-in LED. Includes a [Python serial test script](UnoFakeWSSSerialDevice/test/test_wss_serial.py). | Tested on Arduino Uno. |
+| [ESP8266FakeWSSSerialDevice](ESP8266FakeWSSSerialDevice/) | Serial simulator firmware for the Adafruit HUZZAH ESP8266. | Hardware untested. |
+| [Huzzah32FakeWSSBleDevice](Huzzah32FakeWSSBleDevice/README.md) | BLE simulator firmware for the Adafruit HUZZAH32 ESP32 Feather. Advertises as `WSS` with the Nordic UART Service, mirrors the Uno's replies, and uses the red LED for simulated stimulation. | **Hardware untested.** Firmware builds and host-side checks passed. Flashing, live BLE discovery and communication, and the on-board LED still need verification. |
 
-## Serial simulator summary
+## Arduino Uno serial notes
 
-A project built for multiple microcontrollers, including Arduino UNO. These scripts mimic the functionality of the test transport to verify serial communication without a WSS. The functionality replicates the test transport so it can handle various messages and send the correct replies, but it will not check message order or validate that the data inside the message is within expected boundaries. The Arduino UNO folder includes a Python-based test script that verifies two-way message functionality by printing information based on the expected structure of the reply. One-way messages can be tested by observing the onboard LED, which blinks with a half-second on/off pattern. The LED is controlled through one-way messages: values of 0 across all channels turn the LED off, while any value greater than 0 for both amplitude and pulse width on at least one channel turns it on.
+The Uno simulator sends canned replies without checking command order or parameter ranges. The Python test script checks a two-way reply and alternates streaming commands every half second. The LED lights up when at least one channel has both nonzero amplitude and nonzero pulse width.
 
-## Serial simulator boards
-
-### Arduino UNO
-Tested. It will always miss the first message, causing the API to automatically retry if the maximum setup attempts > 1. The first message fails because UNO boards reset when the port opens, and the API does not wait before sending the first message. The timeout and the board reset both take about 2 seconds, so the second retry succeeds. 
-
-### ESP8266
-Not tested, but implemented.
+The Uno resets when the serial port opens and can miss the first command. Allow at least two setup attempts so the API can retry after the reset.

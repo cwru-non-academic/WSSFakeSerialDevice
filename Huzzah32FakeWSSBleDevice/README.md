@@ -2,6 +2,8 @@
 
 An Adafruit HUZZAH32 ESP32 Feather that responds to WSS commands over Bluetooth Low Energy. It uses the Arduino Uno simulator's reply rules and indicates simulated stimulation with its built-in red LED on GPIO 13. [Arduino Uno serial simulator](../UnoFakeWSSSerialDevice/)
 
+**Hardware untested.** The firmware builds and host-side checks passed. Flashing a HUZZAH32, connecting with the WSS CLI over BLE, and observing the physical LED still need verification.
+
 ## Build and flash
 
 With PlatformIO installed, connect the HUZZAH32 over USB. Build and upload the firmware from this folder.
