@@ -30,17 +30,19 @@ The program uses the first powered native adapter by default. Pass `--adapter` f
 
 ## Verify from another computer
 
-Use one WSS client at a time. From the C# WSS CLI checkout, run the following with the simulator as the only compatible BLE peripheral nearby.
+Use one WSS client at a time. From the C# WSS CLI checkout, select a Linux or macOS simulator host by name.
 
 ```sh
-dotnet run --project src/CLI_CSharp_WSS_Application.csproj -- --transport=ble --ble-auto
+dotnet run --project src/CLI_CSharp_WSS_Application.csproj -- --transport=ble --ble-device-name=WSS
 ```
 
-On Linux or macOS simulator hosts, you can also use `--ble-device-name=WSS` in place of `--ble-auto`.
+For a Windows simulator host, use its Bluetooth name or ID. You can also try `--ble-auto` with the simulator as the only compatible BLE peripheral nearby.
 
-1. Enter `status` and wait for `Ready=True` to check the replies used during setup.
-2. Enter `start`, then `analog ch1 50 3 10`. The simulator should print `Simulated stimulation ON`.
+1. Enter `status` and wait for `Ready=True` or `Started=True`. The CLI can start automatically as part of setup.
+2. If the CLI reports `Ready=True` without `Started=True`, enter `start`. Once started, enter `analog ch1 50 3 10`. The simulator should print `Simulated stimulation ON`.
 3. Enter `analog ch1 0 3 10`. The simulator should print `Simulated stimulation OFF`.
 4. Enter `quit` and reconnect to verify the next session starts cleanly.
 
-Run `python -m unittest -v` from this folder for protocol checks without Bluetooth. Linux advertising startup and shutdown passed on a physical adapter. Writes and notifications passed on an isolated BlueZ test bus. An over-the-air exchange from another computer and hardware checks on macOS and Windows are pending.
+Run `python -m unittest -v` from this folder for protocol checks without Bluetooth. A Linux computer connected over BLE to a Raspberry Pi 5 running the simulator on Ubuntu 24.04. Discovery, writes with and without response, notification chunking, simulated stimulation on and off, and reconnect all passed.
+
+The C# WSS CLI completed setup and streamed stimulation using `--ble-device-name=WSS`. The CLI's `--ble-auto` check did not complete within 30 seconds on that Linux host. Hardware checks on macOS and Windows are pending.
