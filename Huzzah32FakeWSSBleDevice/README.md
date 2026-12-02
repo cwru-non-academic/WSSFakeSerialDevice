@@ -1,10 +1,10 @@
-# WSSFakeBleDevice
+# HUZZAH32 WSS BLE simulator
 
-An Adafruit HUZZAH32 ESP32 Feather that responds to WSS commands over Bluetooth Low Energy. It uses the reply rules from the Arduino Uno in `WSSFakeSerialDevice` and indicates simulated stimulation with its built-in red LED on GPIO 13.
+An Adafruit HUZZAH32 ESP32 Feather that responds to WSS commands over Bluetooth Low Energy. It uses the Arduino Uno simulator's reply rules and indicates simulated stimulation with its built-in red LED on GPIO 13. [Arduino Uno serial simulator](../UnoFakeWSSSerialDevice/)
 
 ## Build and flash
 
-With PlatformIO installed, connect the HUZZAH32 over USB. Build and upload the firmware from this repository.
+With PlatformIO installed, connect the HUZZAH32 over USB. Build and upload the firmware from this folder.
 
 ```sh
 pio run -e featheresp32
@@ -26,4 +26,4 @@ dotnet run --project src/CLI_CSharp_WSS_Application.csproj -- --transport=ble --
 3. Enter `analog ch1 0 3 10`. The red LED turns off when no channel meets that condition.
 4. Enter `quit` and repeat the connection using `--ble-auto` in place of `--ble-device-name=WSS`. The board resumes advertising and clears its LED on disconnect.
 
-The WSS command behavior is adapted from `WSSFakeSerialDevice` under its [MIT license](LICENSE).
+The WSS command behavior is adapted from the serial simulator under its [MIT license](LICENSE).
